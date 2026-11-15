@@ -1,23 +1,7 @@
-package com.example.Barline.home
+package com.example.barline.home
 
 data class User(
     val name: String = "",
-    val level: String = "",
-    val instrument: String = "",
     val grade: String = "",
-    val pieces: List<Piece> = emptyList()
+    val pieces: List<String> = emptyList()
 )
-
-data class Piece(
-    val title: String = "",
-    val count: Int = 0,
-    val notes: List<Notes> = emptyList()
-)
-
-data class Notes(
-    val title: String = "",
-    val date: String = "",
-    val content: String = ""
-)
-
-

@@ -1,4 +1,4 @@
-package com.example.Barline.data
+package com.example.barline.data
 
 data class Categories(
     val list: List<Array<String>> = listOf(

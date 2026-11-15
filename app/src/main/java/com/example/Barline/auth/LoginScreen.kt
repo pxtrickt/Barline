@@ -1,4 +1,4 @@
-package com.example.Barline.auth
+package com.example.barline.auth
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
