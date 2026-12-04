@@ -43,7 +43,8 @@ class MainActivity : ComponentActivity() {
                             onEmailChange = vm::onEmailChange,
                             onPasswordChange = vm::onPasswordChange,
                             onSignInClick = {
-                                vm.signIn { /* navigate to home */ }
+                                vm.clearError()
+                                navController.navigate("home")
                             }
                         )
                     }
@@ -56,9 +57,16 @@ class MainActivity : ComponentActivity() {
                             onEmailChange = vm::onEmailChange,
                             onPasswordChange = vm::onPasswordChange,
                             onCreateAccountClick = {
-                                vm.createAccount { /* navigate to home */ }
+                                vm.clearError()
+                                navController.navigate("account_info")
                             }
                         )
+                    }
+                    composable(route ="account_info") {
+
+                    }
+                    composable(route = "home") {
+
                     }
                 }
             }
