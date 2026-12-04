@@ -3,7 +3,6 @@ package com.example.barline
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.*
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -12,12 +11,13 @@ import com.example.barline.auth.AuthViewModel
 import com.example.barline.auth.CreateAccount
 import com.example.barline.auth.LoginScreen
 import com.example.barline.auth.WelcomeScreen
+import com.example.barline.theme.BarlineTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            BarlineTheme {
                 val navController = rememberNavController()
                 val vm: AuthViewModel = viewModel()
 

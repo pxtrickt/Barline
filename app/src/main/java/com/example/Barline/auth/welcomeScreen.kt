@@ -6,36 +6,56 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.barline.theme.LocalAppColorScheme
+import com.example.barline.theme.LocalAppShape
+import com.example.barline.theme.LocalAppTypography
 
 @Composable
 fun WelcomeScreen(
     onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    val colors = LocalAppColorScheme.current
+    val typography = LocalAppTypography.current
+    val shapes = LocalAppShape.current
+
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = colors.background
     ) {
-        Text("Welcome to Barline!", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(24.dp))
-
-        OutlinedButton(
-            onClick = onCreateAccountClick,
-            modifier = Modifier.fillMaxWidth()
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Create Account")
-        }
+            Text(
+                "Welcome to Barline!",
+                style = typography.titleLarge,
+                color = colors.onBackground
+            )
+            Spacer(Modifier.height(24.dp))
 
-        Spacer(Modifier.height(12.dp))
+            Button(
+                onClick = onCreateAccountClick,
+                shape = shapes.button,
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Create Account", style = typography.labelLarge)
+            }
 
-        OutlinedButton(
-            onClick = onLoginClick,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Log In")
+            Spacer(Modifier.height(12.dp))
+
+            OutlinedButton(
+                onClick = onLoginClick,
+                shape = shapes.button,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.secondary),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Log In", style = typography.labelLarge)
+            }
         }
     }
 }
