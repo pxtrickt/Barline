@@ -51,6 +51,7 @@ dependencies {
     // Add your dependencies here using the version catalog, e.g.:
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
 

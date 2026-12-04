@@ -5,25 +5,62 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.*
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.barline.auth.AuthViewModel
+import com.example.barline.auth.CreateAccount
 import com.example.barline.auth.LoginScreen
+import com.example.barline.auth.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
+                val navController = rememberNavController()
                 val vm: AuthViewModel = viewModel()
-                LoginScreen(
-                    email = vm.email,
-                    password = vm.password,
-                    isLoading = vm.isLoading,
-                    errorMessage = vm.errorMessage,
-                    onEmailChange = vm::onEmailChange,
-                    onPasswordChange = vm::onPasswordChange,
-                    onSignInClick = { vm.signIn { /* navigate to home */ } },
-                    onCreateAccountClick = { vm.createAccount { /* navigate */ } },
-                )
+
+                NavHost(navController = navController, startDestination = "welcome") {
+                    composable("welcome") {
+                        WelcomeScreen(
+                            onCreateAccountClick = {
+                                vm.clearError()
+                                navController.navigate("create_account")
+                            },
+                            onLoginClick = {
+                                vm.clearError()
+                                navController.navigate("login")
+                            }
+                        )
+                    }
+                    composable("login") {
+                        LoginScreen(
+                            email = vm.email,
+                            password = vm.password,
+                            isLoading = vm.isLoading,
+                            errorMessage = vm.errorMessage,
+                            onEmailChange = vm::onEmailChange,
+                            onPasswordChange = vm::onPasswordChange,
+                            onSignInClick = {
+                                vm.signIn { /* navigate to home */ }
+                            }
+                        )
+                    }
+                    composable("create_account") {
+                        CreateAccount(
+                            email = vm.email,
+                            password = vm.password,
+                            isLoading = vm.isLoading,
+                            errorMessage = vm.errorMessage,
+                            onEmailChange = vm::onEmailChange,
+                            onPasswordChange = vm::onPasswordChange,
+                            onCreateAccountClick = {
+                                vm.createAccount { /* navigate to home */ }
+                            }
+                        )
+                    }
+                }
             }
         }
     }

@@ -11,14 +11,13 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LoginScreen(
+fun CreateAccount(
     email: String,
     password: String,
     isLoading: Boolean,
     errorMessage: String?,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onSignInClick: () -> Unit,
     onCreateAccountClick: () -> Unit,
 ) {
     Column(
@@ -55,14 +54,6 @@ fun LoginScreen(
         }
 
         Spacer(Modifier.height(24.dp))
-
-        Button(
-            onClick = onSignInClick,
-            enabled = !isLoading,
-            modifier = Modifier.fillMaxWidth()
-        ) { Text("Sign In") }
-
-        Spacer(Modifier.height(8.dp))
 
         OutlinedButton(
             onClick = onCreateAccountClick,
