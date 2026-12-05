@@ -52,18 +52,21 @@ class MainActivity : ComponentActivity() {
                         CreateAccount(
                             email = vm.email,
                             password = vm.password,
+                            name = vm.name,
+                            grade = vm.grade,
+                            instrument = vm.instrument,
                             isLoading = vm.isLoading,
                             errorMessage = vm.errorMessage,
                             onEmailChange = vm::onEmailChange,
                             onPasswordChange = vm::onPasswordChange,
+                            onNameChange = vm::onNameChange,
+                            onGradeChange = vm::onGradeChange,
+                            onInstrumentChange = vm::onInstrumentChange,
                             onCreateAccountClick = {
                                 vm.clearError()
-                                navController.navigate("account_info")
+                                navController.navigate("home")
                             }
                         )
-                    }
-                    composable(route ="account_info") {
-
                     }
                     composable(route = "home") {
 

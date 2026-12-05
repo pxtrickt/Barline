@@ -17,11 +17,17 @@ import com.example.barline.theme.LocalAppTypography
 fun CreateAccount(
     email: String,
     password: String,
+    name: String,
+    grade: String,
+    instrument: String,
+    onNameChange: (String) -> Unit,
+    onGradeChange: (String) -> Unit,
+    onInstrumentChange: (String) -> Unit,
     isLoading: Boolean,
     errorMessage: String?,
     onEmailChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
-    onCreateAccountClick: () -> Unit,
+    onCreateAccountClick: () -> Unit
 ) {
     val colors = LocalAppColorScheme.current
     val typography = LocalAppTypography.current
@@ -65,12 +71,41 @@ fun CreateAccount(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            OutlinedTextField(
+                value = name,
+                onValueChange = onNameChange,
+                label = { Text("Name", color = colors.onBackground) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            OutlinedTextField(
+                value = grade,
+                onValueChange = onGradeChange,
+                label = { Text("Grade", color = colors.onBackground) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(24.dp))
+
+            OutlinedTextField(
+                value = instrument,
+                onValueChange = onInstrumentChange,
+                label = { Text("Instrument", color = colors.onBackground) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                modifier = Modifier.fillMaxWidth()
+            )
+
             if (errorMessage != null) {
                 Spacer(Modifier.height(8.dp))
                 Text(errorMessage, color = colors.error, style = typography.body)
             }
-
-            Spacer(Modifier.height(24.dp))
 
             OutlinedButton(
                 onClick = onCreateAccountClick,
