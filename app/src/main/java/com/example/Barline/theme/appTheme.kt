@@ -2,6 +2,7 @@ package com.example.barline.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
@@ -108,13 +109,47 @@ fun BarlineTheme(
 ) {
     val colorScheme = if (darkTheme) darkColorScheme else lightColorScheme
 
-    CompositionLocalProvider(
-        LocalAppColorScheme provides colorScheme,
-        LocalAppTypography provides typography,
-        LocalAppShape provides shape,
-        LocalAppSize provides size,
-        content = content
-    )
+    val materialColorScheme = if (darkTheme) {
+        androidx.compose.material3.darkColorScheme(
+            primary = darkColorScheme.primary,
+            onPrimary = darkColorScheme.onPrimary,
+            secondary = darkColorScheme.secondary,
+            onSecondary = darkColorScheme.onSecondary,
+            background = darkColorScheme.background,
+            onBackground = darkColorScheme.onBackground,
+            surface = darkColorScheme.surface,
+            onSurface = darkColorScheme.onSurface,
+            error = darkColorScheme.error,
+            onError = darkColorScheme.onError,
+            outline = darkColorScheme.outline
+        )
+    } else {
+        androidx.compose.material3.lightColorScheme(
+            primary = lightColorScheme.primary,
+            onPrimary = lightColorScheme.onPrimary,
+            secondary = lightColorScheme.secondary,
+            onSecondary = lightColorScheme.onSecondary,
+            background = lightColorScheme.background,
+            onBackground = lightColorScheme.onBackground,
+            surface = lightColorScheme.surface,
+            onSurface = lightColorScheme.onSurface,
+            error = lightColorScheme.error,
+            onError = lightColorScheme.onError,
+            outline = lightColorScheme.outline
+        )
+    }
+
+    MaterialTheme(
+        colorScheme = materialColorScheme
+    ) {
+        CompositionLocalProvider(
+            LocalAppColorScheme provides colorScheme,
+            LocalAppTypography provides typography,
+            LocalAppShape provides shape,
+            LocalAppSize provides size,
+            content = content
+        )
+    }
 }
 
 object AppTheme {
