@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
+import com.example.barline.extras.SoundPlayer
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun CreateAccount(
@@ -32,6 +34,7 @@ fun CreateAccount(
     val colors = LocalAppColorScheme.current
     val typography = LocalAppTypography.current
     val shapes = LocalAppShape.current
+    val context = LocalContext.current
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -108,7 +111,10 @@ fun CreateAccount(
             }
 
             OutlinedButton(
-                onClick = onCreateAccountClick,
+                onClick = {
+                    SoundPlayer.playSound(context)
+                    onCreateAccountClick()
+                },
                 enabled = !isLoading,
                 shape = shapes.button,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.primary),

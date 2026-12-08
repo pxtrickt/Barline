@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
+import com.example.barline.extras.SoundPlayer
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun LoginScreen(
@@ -26,6 +28,7 @@ fun LoginScreen(
     val colors = LocalAppColorScheme.current
     val typography = LocalAppTypography.current
     val shapes = LocalAppShape.current
+    val context = LocalContext.current
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -73,7 +76,10 @@ fun LoginScreen(
             Spacer(Modifier.height(24.dp))
 
             Button(
-                onClick = onSignInClick,
+                onClick = {
+                    SoundPlayer.playSound(context)
+                    onSignInClick()
+                },
                 enabled = !isLoading,
                 shape = shapes.button,
                 colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),

@@ -5,7 +5,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.barline.extras.SoundPlayer
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
@@ -15,6 +17,7 @@ fun WelcomeScreen(
     onCreateAccountClick: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
+    val context = LocalContext.current
     val colors = LocalAppColorScheme.current
     val typography = LocalAppTypography.current
     val shapes = LocalAppShape.current
@@ -38,7 +41,10 @@ fun WelcomeScreen(
             Spacer(Modifier.height(24.dp))
 
             Button(
-                onClick = onCreateAccountClick,
+                onClick = {
+                    SoundPlayer.playSound(context)
+                    onCreateAccountClick()
+                },
                 shape = shapes.button,
                 colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                 modifier = Modifier.fillMaxWidth()
@@ -49,7 +55,10 @@ fun WelcomeScreen(
             Spacer(Modifier.height(12.dp))
 
             OutlinedButton(
-                onClick = onLoginClick,
+                onClick = {
+                    SoundPlayer.playSound(context)
+                    onLoginClick()
+                },
                 shape = shapes.button,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.secondary),
                 modifier = Modifier.fillMaxWidth()
