@@ -44,7 +44,7 @@ fun WelcomeScreen(
 
             Button(
                 onClick = {
-                    SoundPlayer.playSound(context)
+                    SoundPlayer.playButton(context)
                     onCreateAccountClick()
                 },
                 shape = shapes.button,
@@ -58,7 +58,7 @@ fun WelcomeScreen(
 
             OutlinedButton(
                 onClick = {
-                    SoundPlayer.playSound(context)
+                    SoundPlayer.playButton(context)
                     onLoginClick()
                 },
                 shape = shapes.button,

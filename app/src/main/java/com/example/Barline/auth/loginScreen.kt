@@ -81,7 +81,7 @@ fun LoginScreen(
 
             Button(
                 onClick = {
-                    SoundPlayer.playSound(context)
+                    SoundPlayer.playButton(context)
                     onSignInClick()
                 },
                 enabled = !isLoading,

@@ -115,7 +115,7 @@ fun CreateAccount(
 
             OutlinedButton(
                 onClick = {
-                    SoundPlayer.playSound(context)
+                    SoundPlayer.playButton(context)
                     onCreateAccountClick()
                 },
                 enabled = !isLoading,
