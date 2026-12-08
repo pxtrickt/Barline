@@ -1,6 +1,7 @@
 package com.example.barline.auth
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -79,7 +80,7 @@ fun CreateAccount(
             OutlinedTextField(
                 value = name,
                 onValueChange = onNameChange,
-                label = { Text("Name", color = colors.onBackground) },
+                label = { Text("Username", color = colors.onBackground) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 modifier = Modifier.fillMaxWidth()
@@ -96,7 +97,7 @@ fun CreateAccount(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(12.dp))
 
             OutlinedTextField(
                 value = instrument,
@@ -135,7 +136,7 @@ fun CreateAccountPreview() {
         CreateAccount(
             email = "test@example.com",
             password = "password123",
-            name = "John Doe",
+            name = "musicuser1",
             grade = "Grade 5",
             instrument = "Piano",
             onNameChange = {},

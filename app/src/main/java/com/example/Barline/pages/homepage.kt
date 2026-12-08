@@ -1,4 +1,4 @@
-package com.example.Barline.pages
+package com.example.barline.pages
 
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.*
@@ -13,13 +13,14 @@ import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
 
 @Composable
-fun homepage(
+fun Homepage(
     name: String,
     grade: String,
     instrument: String
 ){
     val colors = LocalAppColorScheme.current
     val typography = LocalAppTypography.current
+
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -43,7 +44,7 @@ fun homepage(
 @Composable
 fun HomepagePreview() {
     BarlineTheme {
-        homepage(
+        Homepage(
             name = "Jane Doe",
             grade = "Grade 8",
             instrument = "Violin"

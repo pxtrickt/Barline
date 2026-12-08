@@ -12,6 +12,7 @@ import com.example.barline.auth.CreateAccount
 import com.example.barline.auth.LoginScreen
 import com.example.barline.auth.WelcomeScreen
 import com.example.barline.theme.BarlineTheme
+import com.example.barline.pages.Homepage
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +45,11 @@ class MainActivity : ComponentActivity() {
                             onPasswordChange = vm::onPasswordChange,
                             onSignInClick = {
                                 vm.clearError()
-                                navController.navigate("home")
+                                vm.signIn {
+                                    navController.navigate("home") {
+                                        popUpTo("welcome") { inclusive = true }
+                                    }
+                                }
                             }
                         )
                     }
@@ -64,12 +69,20 @@ class MainActivity : ComponentActivity() {
                             onInstrumentChange = vm::onInstrumentChange,
                             onCreateAccountClick = {
                                 vm.clearError()
-                                navController.navigate("home")
+                                vm.createAccount {
+                                    navController.navigate("home") {
+                                        popUpTo("welcome") { inclusive = true }
+                                    }
+                                }
                             }
                         )
                     }
                     composable(route = "home") {
-
+                        Homepage(
+                            name = vm.name,
+                            grade = vm.grade,
+                            instrument = vm.instrument
+                        )
                     }
                 }
             }

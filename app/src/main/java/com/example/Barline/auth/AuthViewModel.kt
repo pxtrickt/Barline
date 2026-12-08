@@ -45,7 +45,7 @@ class AuthViewModel : ViewModel() {
     fun clearError() { errorMessage = null }
 
     fun signIn(onSuccess: () -> Unit) {
-        if (!validate()) return
+        if (!validateForSignIn()) return
         isLoading = true
         auth.signInWithEmailAndPassword(email, password)
             .addOnSuccessListener { isLoading = false; onSuccess() }
@@ -53,14 +53,41 @@ class AuthViewModel : ViewModel() {
     }
 
     fun createAccount(onSuccess: () -> Unit) {
-        if (!validate()) return
+
+        if (!validateForSignUp()) return
+
         isLoading = true
+
         auth.createUserWithEmailAndPassword(email, password)
-            .addOnSuccessListener { isLoading = false; onSuccess() }
+            .addOnSuccessListener { authResult ->
+                val userId = authResult.user?.uid
+                if (userId != null) {
+                    val userData = mapOf(
+                        "name" to name,
+                        "grade" to grade,
+                        "instrument" to instrument,
+                        "email" to email
+                    )
+                    db.child("users").child(userId).setValue(userData)
+                        .addOnSuccessListener {
+                            isLoading = false
+                            onSuccess()
+                        }
+                        .addOnFailureListener { e ->
+                            isLoading = false
+                            errorMessage = e.message
+                        }
+                } else {
+                    isLoading = false
+                    onSuccess()
+                }
+
+            }
             .addOnFailureListener { isLoading = false; errorMessage = it.message }
     }
 
-    private fun validate(): Boolean {
+
+    private fun validateForSignIn(): Boolean {
         if (email.isBlank() || password.isBlank()) {
             errorMessage = "Please enter email and password"
             return false
@@ -68,14 +95,11 @@ class AuthViewModel : ViewModel() {
         return true
     }
 
-
-    private fun validateStore(): Boolean {
-        if (name.isBlank() || grade.isBlank() || instrument.isBlank()) {
-            errorMessage = "Please enter email and password"
+    private fun validateForSignUp(): Boolean {
+        if (email.isBlank() || password.isBlank() || name.isBlank() || grade.isBlank() || instrument.isBlank()) {
+            errorMessage = "Please fill in all fields"
             return false
         }
         return true
     }
-
-
 }

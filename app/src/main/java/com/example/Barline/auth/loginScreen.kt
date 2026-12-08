@@ -36,6 +36,9 @@ fun LoginScreen(
         modifier = Modifier.fillMaxSize(),
         color = colors.background
     ) {
+        Box(
+
+        ) { }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -49,33 +52,32 @@ fun LoginScreen(
                 color = colors.onBackground
             )
             Spacer(Modifier.height(24.dp))
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = onEmailChange,
+                    label = { Text("Email", color = colors.onBackground) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(12.dp))
 
-            OutlinedTextField(
-                value = email,
-                onValueChange = onEmailChange,
-                label = { Text("Email", color = colors.onBackground) },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = onPasswordChange,
+                    label = { Text("Password", color = colors.onBackground) },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            OutlinedTextField(
-                value = password,
-                onValueChange = onPasswordChange,
-                label = { Text("Password", color = colors.onBackground) },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                modifier = Modifier.fillMaxWidth()
-            )
+                if (errorMessage != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(errorMessage, color = colors.error, style = typography.body)
+                }
 
-            if (errorMessage != null) {
-                Spacer(Modifier.height(8.dp))
-                Text(errorMessage, color = colors.error, style = typography.body)
-            }
-
-            Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(12.dp))
 
             Button(
                 onClick = {
