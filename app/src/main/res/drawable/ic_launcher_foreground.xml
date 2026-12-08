@@ -15,14 +15,14 @@
             M30,61 H74
             M30,68 H74" />
 
-    <!-- Thin barline -->
+
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"
         android:strokeWidth="1.8"
         android:pathData="M67,40 V68" />
 
-    <!-- Thick barline (end of piece) -->
+
     <path
         android:fillColor="#00000000"
         android:strokeColor="#FFFFFF"

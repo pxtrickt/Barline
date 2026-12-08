@@ -8,7 +8,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.barline.theme.BarlineTheme
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
@@ -123,5 +125,27 @@ fun CreateAccount(
                 Text("Create Account", style = typography.labelLarge)
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CreateAccountPreview() {
+    BarlineTheme {
+        CreateAccount(
+            email = "test@example.com",
+            password = "password123",
+            name = "John Doe",
+            grade = "Grade 5",
+            instrument = "Piano",
+            onNameChange = {},
+            onGradeChange = {},
+            onInstrumentChange = {},
+            isLoading = false,
+            errorMessage = null,
+            onEmailChange = {},
+            onPasswordChange = {},
+            onCreateAccountClick = {}
+        )
     }
 }

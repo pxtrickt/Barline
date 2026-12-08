@@ -60,19 +60,6 @@ class AuthViewModel : ViewModel() {
             .addOnFailureListener { isLoading = false; errorMessage = it.message }
     }
 
-    fun saveProfile(onSuccess: () -> Unit) {
-        if (!validateStore()) return
-
-        val currentUser = auth.currentUser
-        if (currentUser == null) {
-            errorMessage = "No signed-in user found"
-            return
-        }
-
-        isLoading = true
-
-    }
-
     private fun validate(): Boolean {
         if (email.isBlank() || password.isBlank()) {
             errorMessage = "Please enter email and password"

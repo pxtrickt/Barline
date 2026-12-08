@@ -8,7 +8,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.barline.theme.BarlineTheme
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
@@ -88,5 +90,21 @@ fun LoginScreen(
                 Text("Sign In", style = typography.labelLarge)
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LoginScreenPreview() {
+    BarlineTheme {
+        LoginScreen(
+            email = "test@example.com",
+            password = "password123",
+            isLoading = false,
+            errorMessage = null,
+            onEmailChange = {},
+            onPasswordChange = {},
+            onSignInClick = {}
+        )
     }
 }
