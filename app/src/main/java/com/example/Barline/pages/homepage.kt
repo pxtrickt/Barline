@@ -3,13 +3,11 @@ package com.example.barline.pages
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.barline.theme.BarlineTheme
 import com.example.barline.theme.LocalAppColorScheme
-import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
 
 @Composable
@@ -37,6 +35,8 @@ fun Homepage(
             Spacer(Modifier.height(8.dp))
             Text("Instrument: $instrument", style = typography.body, color = colors.onBackground)
         }
+
+
     }
 }
 

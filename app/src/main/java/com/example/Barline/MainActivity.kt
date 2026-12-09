@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
                             instrument = vm.instrument
                         )
                     }
+                    composable(route = "metronome") {}
                 }
             }
         }

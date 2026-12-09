@@ -3,6 +3,8 @@ package com.example.barline.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
@@ -110,7 +112,7 @@ fun BarlineTheme(
     val colorScheme = if (darkTheme) darkColorScheme else lightColorScheme
 
     val materialColorScheme = if (darkTheme) {
-        androidx.compose.material3.darkColorScheme(
+        darkColorScheme(
             primary = darkColorScheme.primary,
             onPrimary = darkColorScheme.onPrimary,
             secondary = darkColorScheme.secondary,
@@ -124,7 +126,7 @@ fun BarlineTheme(
             outline = darkColorScheme.outline
         )
     } else {
-        androidx.compose.material3.lightColorScheme(
+        lightColorScheme(
             primary = lightColorScheme.primary,
             onPrimary = lightColorScheme.onPrimary,
             secondary = lightColorScheme.secondary,
