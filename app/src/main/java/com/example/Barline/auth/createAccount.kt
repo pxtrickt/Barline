@@ -15,7 +15,7 @@ import com.example.barline.theme.BarlineTheme
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
 import com.example.barline.theme.LocalAppTypography
-import com.example.barline.extras.SoundPlayer
+import com.example.Barline.ui.components.SoundPlayer
 import androidx.compose.ui.platform.LocalContext
 
 @Composable

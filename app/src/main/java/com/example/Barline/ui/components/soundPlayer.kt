@@ -1,4 +1,4 @@
-package com.example.barline.extras
+package com.example.Barline.ui.components
 
 import android.content.Context
 import android.media.MediaPlayer
@@ -13,6 +13,14 @@ object SoundPlayer {
         buttonSound?.start()
     }
 
+    fun playRadio(context: Context) {
+        val animalTrack: MediaPlayer? = MediaPlayer.create(context, R.raw.animal)
+        val outroTrack: MediaPlayer? = MediaPlayer.create(context, R.raw.outro)
 
+        animalTrack?.setOnCompletionListener { mp ->
+            mp.release()
+        }
 
+        animalTrack?.start()
+    }
 }

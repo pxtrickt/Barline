@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.barline.extras.SoundPlayer
+import com.example.Barline.ui.components.SoundPlayer
 import com.example.barline.theme.BarlineTheme
 import com.example.barline.theme.LocalAppColorScheme
 import com.example.barline.theme.LocalAppShape
